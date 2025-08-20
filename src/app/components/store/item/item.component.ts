@@ -2,6 +2,7 @@ import { CommonModule, CurrencyPipe } from '@angular/common';
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { StoreService } from '../../../services/store.service';
+import { ItemDetail } from '../../../model/models';
 
 @Component({
   selector: 'app-item',
@@ -13,10 +14,9 @@ import { StoreService } from '../../../services/store.service';
 export class ItemComponent implements OnInit {
   @Input() itemId!: number;
   @Output() close = new EventEmitter<void>();
+item: ItemDetail | null = null;
 
-  item: any = null;
   isLoadingItem: boolean = false;
-
   constructor(private storeService: StoreService) {}
 
   ngOnInit() {
@@ -39,4 +39,5 @@ export class ItemComponent implements OnInit {
   closeDetails() {
     this.close.emit();
   }
+
 }

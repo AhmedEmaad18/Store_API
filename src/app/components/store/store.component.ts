@@ -8,6 +8,7 @@ import { ItemComponent } from './item/item.component';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
+import { ItemSummary } from '../../model/models';
 
 @Component({
   selector: 'app-store',
@@ -16,7 +17,7 @@ import Swal from 'sweetalert2';
   styleUrls: ['./store.component.css']
 })
 export class StoreComponent {
-  items: any[] = [];
+items: ItemSummary[] = [];
   selectedItemId: number | null = null;
   isLoadingItems: boolean = false;
 
@@ -32,21 +33,20 @@ export class StoreComponent {
   }
 
   loadItems(page: number) {
-    this.isLoadingItems = true;
-    this.storeService.getPagedItems(page, this.pageSize).subscribe({
-      next: (res: any) => {
-        this.items = res.Obj.PagedResult || [];
-        this.totalCount = res.Obj.TotalCount || 0;
-        this.totalPages = Math.ceil(this.totalCount / this.pageSize);
-        this.isLoadingItems = false;
-      },
-      error: (err) => {
-        console.error('Error loading items', err);
-        this.isLoadingItems = false;
-      }
-    });
-  }
-
+  this.isLoadingItems = true;
+  this.storeService.getPagedItems(page, this.pageSize).subscribe({
+    next: (res) => {
+      this.items = res.items;        
+      this.totalCount = res.totalCount;
+      this.totalPages = Math.ceil(this.totalCount / this.pageSize);
+      this.isLoadingItems = false;
+    },
+    error: (err) => {
+      console.error('Error loading items', err);
+      this.isLoadingItems = false;
+    }
+  });
+}
   onPageChange(event: PageEvent) {
     this.currentPage = event.pageIndex + 1;
     this.pageSize = event.pageSize;

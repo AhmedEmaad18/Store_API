@@ -1,59 +1,55 @@
-# Login
+# Store Angular APP
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.15.
+This project is an Angular-based frontend for managing and displaying store products. It fetches data from an API and uses a temporary cache to improve performance.
 
-## Development server
 
-To start a local development server, run:
+## Features
 
-```bash
+- Display a list of products with search and pagination support.
+- View detailed product information in a modal, including units, images, and additional details.
+- Temporary caching of pages and product details to reduce API calls and improve speed.
+- Logout system with confirmation dialog.
+- Uses Angular Material components for paginator .
+- Currency and percentage formatting using Angular pipes.
+
+
+## Project Structure
+
+### Services
+
+- StoreService
+  Handles API calls and caching:
+  - Fetches a page of products with a 5-minute cache.
+  - Fetches detailed product information with a 5-minute cache.
+  - Handles login/logout functionality and retrieving the authentication token.
+
+### Components
+
+1. StoreComponent  
+  - Displays a table of products with pagination.
+  - Handles product selection to open the detail modal.
+  
+2. ItemComponent  
+  - Standalone component to display product details in a modal.
+  - Shows product units, prices, quantities, images, and additional information.
+
+
+
+## Caching
+
+- pageCache: Stores pages of products temporarily.
+- itemCache: Stores individual product details temporarily.
+- Expiry is set to 5 minutes, reducing repeated API requests and improving performance.
+
+
+## Running the Project
+
+1. Install dependencies:
+npm install
+2. Serve the project locally:
+
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+3. Open the browser at:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+http://localhost:4200

@@ -41,7 +41,8 @@
               <img *ngFor="let img of unit.ItemImages"
                    [src]="'data:image/jpeg;base64,' + img.Image"
                    alt="Item Image"
-                   class="modal-img">
+                   class="modal-img"
+                    loading="lazy">
             </div>
           </div>
           <hr>
