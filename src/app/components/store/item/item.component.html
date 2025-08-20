@@ -1,0 +1,59 @@
+<div class="modal-custom" *ngIf="itemId">
+  <div class="modal-dialog-custom">
+
+<div *ngIf="isLoadingItem" class="spinner-modal">
+    <div class="spinner-border text-danger" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+
+    <div class="modal-content" *ngIf="!isLoadingItem && item">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">{{ item.NameAr }} ({{ item.NameEn || 'N/A' }})</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeDetails()"></button>
+      </div>
+
+      <div class="modal-body">
+        <p><strong>ID:</strong> {{ item.Id }}</p>
+        <p><strong>Code:</strong> {{ item.Code }}</p>
+        <p><strong>Group ID:</strong> {{ item.ItemGroupId }}</p>
+        <p><strong>Total In Qty:</strong> {{ item.TotalInQty }}</p>
+        <p><strong>Total Out Qty:</strong> {{ item.TotalOutQty }}</p>
+        <p><strong>Balance:</strong> {{ item.Balance |currency}}</p>
+        <p><strong>VAT:</strong> {{ item.Vat |percent}}</p>
+        <p><strong>Has Bonus:</strong> {{ item.HasBonus ? 'Yes' : 'No' }}</p>
+
+        <div *ngIf="item.Description"><strong>Description:</strong> {{ item.Description }}</div>
+        <div *ngIf="item.HowToUse"><strong>How to use:</strong> {{ item.HowToUse }}</div>
+        <div *ngIf="item.Specifications"><strong>Specifications:</strong> {{ item.Specifications }}</div>
+
+        <hr>
+        <div *ngFor="let unit of item.ItemUnits">
+          <h6>Unit: {{ unit.UnitName }} ({{ unit.ManualCode || unit.Code }})</h6>
+          <p><strong>Price:</strong> {{ unit.Price |currency }}</p>
+          <p><strong>Cost:</strong> {{ unit.DefaultCost |currency}}</p>
+          <p><strong>Qty:</strong> {{ unit.Qty }}</p>
+
+          <div *ngIf="unit.ItemImages?.length">
+            <p><strong>Images:</strong></p>
+            <div class="d-flex flex-wrap gap-3">
+              <img *ngFor="let img of unit.ItemImages"
+                   [src]="'data:image/jpeg;base64,' + img.Image"
+                   alt="Item Image"
+                   class="modal-img">
+            </div>
+          </div>
+          <hr>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeDetails()">Close</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-backdrop-custom" *ngIf="itemId"></div>

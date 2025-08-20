@@ -1,0 +1,43 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="text-center mb-4">
+      <h1 class="welcome-title">Sign in</h1>
+      <p class="welcome-subtitle">Welcome Back</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="login-form" novalidate>
+      <mat-form-field appearance="outline" class="w-100 mb-3">
+        <mat-label>Username</mat-label>
+        <input
+          matInput
+          type="text"
+          name="username"
+          [(ngModel)]="loginData.userName"
+          placeholder="Enter your username"
+          required
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100 mb-3">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          name="password"
+          [(ngModel)]="loginData.password"
+          placeholder="Enter your password"
+          required
+        />
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="w-100 mt-3"
+        [disabled]="!loginData.userName || !loginData.password"
+      >
+        Login
+      </button>
+    </form>
+  </div>
+</div>
